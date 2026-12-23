@@ -1,18 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 · Xlattice</title>
-  <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#07080c" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/assets/gate.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07242b">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>此页未找到 · 凡人修仙传山河图录</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=shanhe">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; display: grid; place-items: center; min-height: 100vh; min-height: 100svh;
+      color: #fff2d8; font-family: "Kaiti SC", "KaiTi", "STKaiti", serif; text-align: center;
+      background: linear-gradient(#041d27bc,#041c25cf), #07242b url(/assets/shanhe-wide.webp) 72% center / cover no-repeat;
+    }
+    main { padding: 32px 12px }
+    p { margin: 0 0 20px; letter-spacing: .25em; color: #eec994; font-size: 18px }
+    h1 { font-size: clamp(34px,6vw,68px); letter-spacing: .05em; margin: 0 0 36px; font-weight: normal }
+    a { display: inline-block; color: #102f31; background: #f5d39b; padding: 14px 34px; text-decoration: none; font-size: 20px; letter-spacing: .15em }
+    a:hover, a:focus-visible { background: #ffedc9; outline: 1px solid #ffedc9; outline-offset: 5px }
+    @media (orientation: portrait) { body { background-image: linear-gradient(#041d27aa,#041c25bb), url(/assets/shanhe-tall.webp) } }
+  </style>
 </head>
-<body class="play">
-  <main class="glass" style="margin:auto;max-width:360px;width:calc(100% - 32px);padding:32px 24px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(10,10,12,.78)">
-    <h2>404</h2>
-    <a class="cta" href="/">Back</a>
+<body>
+  <main>
+    <p>山河图录 · 404</p>
+    <h1>未找到此页</h1>
+    <a href="/fanren/">返回图录</a>
   </main>
 </body>
 </html>
