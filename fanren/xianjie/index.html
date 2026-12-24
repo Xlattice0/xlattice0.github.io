@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-first="x">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092940">
+<meta name="description" content="凡人修仙传山河图。循着地名游览人界、灵界、仙界，探入山门与洞天。">
+<title>凡人修仙传 · 仙界山河图</title>
+<link rel="canonical" href="https://www.xlattice.top/fanren/xianjie/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=shanhe">
+<meta property="og:title" content="凡人修仙传 · 山河图">
+<meta property="og:image" content="https://www.xlattice.top/assets/shanhe-wide.webp">
+<link rel="stylesheet" href="../../fanren/atlas/view.css?e574d6561e">
+<script>
+const ATLAS={"r":{"n":"人界","w":3360,"h":2400,"side":726,"spec":[[2016,1440],[3360,2400],[6720,4800],[13440,9600]],"tile":768,"g":2},"l":{"n":"灵界","w":5400,"h":3600,"side":778,"spec":[[2160,1440],[4320,2880],[8100,5400],[13500,9000]],"tile":768,"g":2},"x":{"n":"仙界","w":8040,"h":4920,"side":869,"spec":[[2412,1476],[4020,2460],[8040,4920],[16080,9840]],"tile":768,"g":2}};
+const base='../../fanren/atlas/',rev='?e574d6561e',indexData={};
+const startMap=()=>{const r=location.hash.slice(1).split('/')[0];return /^[rlx]$/.test(r)?r:document.documentElement.dataset.first};
+const initial=startMap();
+function pre(kind,path){const l=document.createElement('link');l.rel='preload';l.as=kind;l.href=base+path;l.fetchPriority='high';document.head.append(l)}
+const picture=r=>r+(innerWidth/innerHeight>ATLAS[r].w/ATLAS[r].h?'/wide.webp':'/full.webp');
+if(!/^#[rlx]\/[a-z0-9-]+$/.test(location.hash))pre('image',picture(initial));
+pre('script',initial+'.js'+rev);
+</script>
+</head>
+<body>
+<main id="atlas" aria-label="凡人修仙传山河图" tabindex="-1"></main>
+<div id="reading" role="status" aria-live="polite" hidden></div>
+<div id="wind" hidden>
+  <button id="other" type="button"></button>
+  <button id="ascend" type="button"></button>
+  <button id="wisp" type="button" aria-label="选择界面">
+    <svg viewBox="0 0 108 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path stroke-width="2.2" d="M2 33Q25 35 35 26C21 24 30 12 42 19C43 7 57 4 64 13C72 23 55 27 54 19C53 15 60 15 60 18M51 29C58 30 75 25 74 14C86 4 100 20 84 23C79 24 78 18 81 18"/>
+      <path stroke-width="1.3" d="M20 39C46 38 40 26 50 24M44 17Q31 4 14 14M63 32C84 34 89 22 105 26M67 7Q76 -1 96 6"/>
+    </svg>
+  </button>
+</div>
+<button id="leave" type="button" hidden>归去</button>
+<div id="scene-name" hidden></div>
+<div id="clouds" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></div>
+<script src="../../fanren/atlas/map.js?e574d6561e"></script>
+</body>
+</html>

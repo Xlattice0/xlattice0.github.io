@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07242b">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>凡人修仙传地图 · 山河图录</title>
+  <meta name="description" content="《凡人修仙传》人界、灵界互动地图。随韩立的足迹寻访山川城池、宗门秘境，按地名和章号查原著。">
+  <link rel="canonical" href="https://www.xlattice.top/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=shanhe">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="凡人修仙传 · 山河图录">
+  <meta property="og:description" content="展开人界、灵界互动地图，按地名和章号查原著。">
+  <meta property="og:image" content="https://www.xlattice.top/assets/shanhe-wide.webp">
+  <meta property="og:url" content="https://www.xlattice.top/">
+  <style>
+    :root {
+      --gold: #f3d49a;
+      --paper: #fff1cf;
+      --kai: "Kaiti SC", "KaiTi", "STKaiti", "STZhongsong", "Songti SC", "SimSun", serif;
+    }
+    * { box-sizing: border-box }
+    html { background: #07242b; color: var(--paper) }
+    body, h1, p { margin: 0 }
+    body { font: 1rem/1.6 var(--kai) }
+    main {
+      --pad: max(3.5vw, env(safe-area-inset-left));
+      --column: 43vw;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) var(--pad);
+      align-items: center;
+      overflow: hidden;
+    }
+    .landscape, .shade, .edge {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .landscape { z-index: -3 }
+    .landscape img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 44% }
+    .shade {
+      z-index: -2;
+      background:
+        linear-gradient(90deg, #03182156, #001d2657 30%, #0019260a 58%, transparent 74%),
+        radial-gradient(ellipse at 25% 51%, #01191faa, #00212b17 38%, transparent 56%),
+        linear-gradient(0deg, #03151d45, transparent 16%);
+    }
+    .edge {
+      inset: clamp(11px, 2.1vmin, 25px);
+      border: 1px solid #e7c68138;
+      color: #eccc88;
+    }
+    .corner { position: absolute; width: clamp(34px, 5vmin, 60px); opacity: .82 }
+    .a { top: -1px; left: -1px }
+    .b { top: -1px; right: -1px; transform: scaleX(-1) }
+    .c { bottom: -1px; left: -1px; transform: scaleY(-1) }
+    .d { bottom: -1px; right: -1px; transform: scale(-1) }
+    .book {
+      margin: 0;
+      width: var(--column);
+      padding: 32px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-shadow: 0 2px 9px #02181c;
+    }
+    .mark {
+      width: clamp(66px, 5.4vw, 106px);
+      margin-bottom: clamp(4px, 1vh, 18px);
+      color: var(--gold);
+      filter: drop-shadow(0 2px 4px #03131880);
+    }
+    h1 { width: min(100%, 83vh); font: 6.75vw/1 var(--kai); position: relative }
+    h1 img {
+      display: block;
+      width: 94.5%;
+      height: auto;
+      aspect-ratio: 3 / 1;
+      filter: drop-shadow(0 3px 12px #0213149c);
+    }
+    .seal {
+      font-size: min(1.20vw, 2.42vh);
+      line-height: 1;
+      font-family: var(--kai);
+      writing-mode: vertical-rl;
+      letter-spacing: .06em;
+      position: absolute;
+      top: 48%;
+      right: -.2%;
+      padding: .21em .13em .13em;
+      border-radius: 12% 8% 9% 13%;
+      transform: rotate(3deg);
+      color: #ffdfab;
+      background: linear-gradient(150deg,#b9412b,#912d1c);
+      border: 1px solid #f4ac7b;
+      outline: .115em solid #aa3927;
+      outline-offset: 1px;
+      text-shadow: none;
+    }
+    .subtitle {
+      color: var(--gold);
+      font-size: clamp(23px, min(2.08vw, 4.6vh), 48px);
+      line-height: 1.44;
+      display: inline-flex;
+      align-items: center;
+      gap: .65em;
+      margin-top: clamp(2px,.8vh,10px);
+      letter-spacing: .52em;
+      white-space: nowrap;
+    }
+    .subtitle span { padding-left: .52em }
+    .ornament { width: 3.15em; height: .6em; overflow: visible }
+    .ornament:last-child { transform: rotate(180deg) }
+    .enter {
+      display: inline-grid;
+      place-items: center;
+      margin-top: clamp(30px, 6.1vh, 86px);
+      width: clamp(218px, 16.8vw, 352px);
+      min-height: 52px;
+      aspect-ratio: 4.24;
+      font: 600 clamp(19px, 1.46vw, 30px)/1.45 var(--kai);
+      color: #102f31;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    /* 点击画卷的任意位置都进入选图页，键盘只需聚焦一次。 */
+    .enter::after { content: ""; position: absolute; inset: 0; z-index: 0 }
+    .button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: .71em;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 0 #fff8dd82;
+      color: inherit;
+      background: linear-gradient(108deg, #bd8c50 0%, #ebc483 16%, #fae3b2 48%, #edcb92 84%, #c39555);
+      clip-path: polygon(0 50%,5.8% 12%,10% 12%,12.8% 0,87.2% 0,90% 12%,94.2% 12%,100% 50%,94.2% 88%,90% 88%,87.2% 100%,12.8% 100%,10% 88%,5.8% 88%);
+      transition: transform .32s ease, filter .32s ease;
+    }
+    .button .trim { position: absolute; inset: 0; width: 100%; height: 100% }
+    .button .arrow { width: 1.44em; height: .74em; transition: transform .32s ease }
+    .button span { letter-spacing: .16em; padding-left: .26em }
+    .enter:focus-visible { outline: 2px solid #ffe6ab; outline-offset: 9px; border-radius: 2px }
+    .enter:active .button { transform: scale(.97) }
+    @media (hover: hover) {
+      .button:hover { transform: translateY(-3px); filter: brightness(1.115) }
+      .button:hover .arrow { transform: translateX(.18em) }
+    }
+    @media (min-aspect-ratio: 23/10) {
+      .landscape img { object-position: 80% 27% }
+      .book { padding: 12px 0 }
+      .enter { width: clamp(200px, 33vh, 340px); font-size: clamp(19px, 2.9vh, 30px); margin-top: 5vh }
+      .mark { width: 10vh }
+    }
+    @media (max-aspect-ratio: 8/5) {
+      main { --column: 46vw; --pad: max(4vw, env(safe-area-inset-left)) }
+      .landscape img { object-position: 79% 50% }
+      .shade { background: linear-gradient(90deg,#031b25ab,#051e26a3 28%, #001b2221 62%,transparent 82%),radial-gradient(ellipse at 25% 50%,#051e268f,transparent 58%) }
+    }
+    @media (max-height: 510px) and (orientation: landscape) {
+      .book { padding: 12px 0 }
+      .enter { width: 186px; min-height: 44px; font-size: 17px; margin-top: 5vh }
+      h1 { width: min(100%, 96vh) }
+      .subtitle { margin-top: 0; font-size: 18px }
+      .mark { width: 12vh; margin-bottom: 0 }
+    }
+    @media (max-aspect-ratio: 11/10) {
+      main {
+        --column: min(82vw, 64svh, 710px);
+        padding: max(11px,env(safe-area-inset-top)) 0 max(11px,env(safe-area-inset-bottom));
+        justify-items: center;
+        align-items: start;
+      }
+      .book { width: 82vw; max-width: var(--column); min-height: 42vh; min-height: 42svh; padding: 16px 0 }
+      .landscape img { object-position: 50% 49% }
+      .shade { background: linear-gradient(180deg,#00191b11,transparent 48%,#0621280d 100%) }
+      .mark { width: clamp(46px, 7.4vh, 84px); margin: 0 0 .4vh }
+      h1 { width: 100%; font-size: 13vw }
+      h1 img { width: 94% }
+      .seal { font-size: min(2.55vw,1.96vh); right: -.5% }
+      .subtitle { font-size: clamp(20px, 3.05vh, 31px); margin-top: .6vh }
+      .ornament { width: 2.3em }
+      .enter { width: clamp(186px,26vh,266px); min-height: 46px; margin-top: clamp(17px, 3.8vh, 45px); font-size: clamp(17px,2.35vh,23px) }
+      .edge { inset: max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom)) }
+    }
+    @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 11/10) {
+      .landscape img { object-position: 50% 45% }
+    }
+    @media (max-aspect-ratio: 11/10) and (max-height: 680px) {
+      .mark { display: none }
+      .book { min-height: 39svh }
+      .enter { margin-top: 2.6vh }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .button, .button .arrow { transition: none }
+    }
+    @media (forced-colors: active) {
+      .button { clip-path: none; border: 2px solid LinkText }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <picture class="landscape" aria-hidden="true">
+      <source media="(max-aspect-ratio: 11/10)" srcset="/assets/shanhe-tall.webp" width="863" height="1823">
+      <img src="/assets/shanhe-wide.webp" width="1860" height="846" alt="" fetchpriority="high">
+    </picture>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="edge" aria-hidden="true">
+      <svg class="corner a" viewBox="0 0 52 52">
+        <g id="edge-detail" fill="none" stroke="currentColor" stroke-width="1.15">
+          <path d="M1 51V1H51M7 36V21H17V17H21V7H36M8 16V8H16M1 16H7M16 1V7"/>
+          <path d="M1 46 4 43 1 40M46 1 43 4 40 1M12 13h1v-1h-1Z" fill="currentColor"/>
+        </g>
+      </svg>
+      <svg class="corner b" viewBox="0 0 52 52"><use href="#edge-detail"/></svg>
+      <svg class="corner c" viewBox="0 0 52 52"><use href="#edge-detail"/></svg>
+      <svg class="corner d" viewBox="0 0 52 52"><use href="#edge-detail"/></svg>
+    </div>
+    <section class="book" aria-labelledby="title">
+      <svg class="mark" viewBox="0 0 96 45" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 34h12l11-9 4 2 11-16 10 14 6-7 4 4 5-2 13 11h12M9 37h22l12-4 12 1M19 33l14-5 7-11M42 12l3 12 6 4 6-6M61 27l4-2 9 7 11 2M70 35l-12-4-10-1-7-6-5 4M25 41l43-3"/>
+        <path d="M31 18a18 18 0 0 1 35-2M28 14l-7-4m46 0 7-4M48 0v3" opacity=".6" stroke-width=".85"/>
+        <circle cx="54" cy="12" r="3.55" fill="currentColor" stroke="none"/>
+      </svg>
+      <h1 id="title" aria-label="凡人修仙传">
+        <img src="/assets/fanren-title.webp" width="2172" height="724" alt="凡人修仙传" fetchpriority="high">
+        <span class="seal" aria-hidden="true">两界</span>
+      </h1>
+      <p class="subtitle">
+        <svg class="ornament" viewBox="0 0 120 16" aria-hidden="true">
+          <g id="flourish" fill="currentColor">
+            <path d="M0 8 90 6.8 89 8 90 9.2ZM88 8l8-4 8 4-8 4Zm20 0 5-5 5 5-5 5Z"/>
+            <path d="m94 8 10-7 10 7-10 7Z" fill="none" stroke="currentColor"/>
+          </g>
+        </svg>
+        <span>山河图录</span>
+        <svg class="ornament" viewBox="0 0 120 16" aria-hidden="true"><use href="#flourish"/></svg>
+      </p>
+      <a class="enter" href="/fanren/" aria-label="进入图录，选择人界或灵界地图">
+        <span class="button">
+          <svg class="trim" viewBox="0 0 254 60" preserveAspectRatio="none" fill="none" stroke="#705328" stroke-width="1" aria-hidden="true">
+            <path d="M5 30 17 11H27L34 4H220L227 11H237L249 30 237 49H227L220 56H34L27 49H17Z"/>
+            <path d="M10 30 16 25 22 30 16 35ZM244 30 238 25 232 30 238 35Z" fill="#806233" stroke="none"/>
+          </svg>
+          <span>进入图录</span>
+          <svg class="arrow" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 7h26L20 1M27 7l-7 6"/>
+          </svg>
+        </span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
