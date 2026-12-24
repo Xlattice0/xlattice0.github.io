@@ -88,7 +88,7 @@
   }
   async function mount(t){
     const r=t.r,m=ATLAS[r],id=t.id;
-    const bg=id?r+'/inside/'+id+'.webp':picture(r);
+    const bg=id?r+'/inside/'+id+'.webp'+rev:picture(r);
     let cover=img(base+bg);
     cover.fetchPriority='high';
     const info=await data(r);
@@ -412,7 +412,12 @@
     const p=button._point;
     if(p.go)return go(cur.r,p.go,p.n);
     const b=button.getBoundingClientRect();
-    message(p.n,p.d,null,b.x+b.width/2,b.y+b.height/2,p.into);
+    let next;
+    if(p.cross){
+      const [realm,scene,label]=p.cross;
+      next=el('button');next.textContent=label;next.onclick=()=>go(realm,scene);
+    }
+    message(p.n,p.d,next,b.x+b.width/2,b.y+b.height/2,p.into);
     active=button;active.classList.add('selected')
   }
 
