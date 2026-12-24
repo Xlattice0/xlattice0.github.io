@@ -226,9 +226,10 @@
     const c=cur;
     if(!c.scene&&!c.side&&picture(c.r).endsWith('wide.webp')){
       ready(img(base+picture(c.r))).then(i=>{
-        if(cur!==c)return;
+        if(cur!==c||c.side||!picture(c.r).endsWith('wide.webp'))return;
+        const latest=pos();
         c.side=c.m.side*c.width/c.m.spec[0][0];c.cover.style.left=-c.side+'px';c.cover.style.width=c.width+2*c.side+'px';c.cover.src=i.src;
-        fit(old);placeNames();refine()
+        fit(latest);placeNames();refine()
       }).catch(()=>{})
     }
   }
@@ -252,7 +253,18 @@
     const levels=scene?0:z>=3.12?3:z>=1.7?2:z>=1.12?1:0;
     const min=small?14:clamp(13.6*factor,14,17);
     const selected=rows.filter(p=>p.pr||p.t<=levels||p.go&&z>=1.4&&p.t<=levels+1);
-    if(!scene)selected.sort((a,b)=>rank(a)-rank(b));
+    if(!scene){
+      selected.sort((a,b)=>rank(a)-rank(b));
+      // 最深一级看近处：把用户正对的地名排在前面，避免小横屏上大字永远盖住小地名。
+      if(z>=9){
+        let nearest=-1,dist=56;
+        for(const [i,p] of selected.entries()){
+          const d=Math.hypot(cam.x+p.x*anchor-w/2,cam.y+p.y*anchor-h/2);
+          if(d<dist){dist=d;nearest=i}
+        }
+        if(nearest>0)selected.unshift(...selected.splice(nearest,1))
+      }
+    }
     // 按可视范围外多排半屏题签。拖动只平移整层，不去改每个字的位置。
     const nav=scene?null:wind.getBoundingClientRect();
     const used=[],bundle=document.createDocumentFragment();
@@ -279,10 +291,29 @@
         const x=cx,y=cy+offset*size;
         const a=x-bw/2,b=y-bh/2,u=a+bw,v=b+bh;
         if(sy>0&&sy<h&&(cam.y+b<1||cam.y+v>h-1)&&Math.abs(offset)<1.7)continue;
+        if(!scene&&cam.y+b<nav.bottom+3&&cam.x+u>nav.left-3&&cam.y+v>0&&cam.x+a<w)continue;
         if(used.some(t=>a<t.u+margin&&u+margin>t.a&&b<t.v+margin&&v+margin>t.b))continue;
         rect={a,b,u,v};cy=y;break
       }
+      // 仙界地名有的挤在同一栏，只隔十余图格。深层排不下时，把题字挪到
+      // 同栏近侧的空白处；不改原签位、也不把列举顺序连成道路。
+      if(!rect&&!scene&&r==='x'&&z>=5.5&&(z>=7||used.some(t=>t.spine===p.x))){
+        const sideGap=margin+1;
+        for(const offset of [0,1,-1,1.85,-1.85,2.95,-2.95]){
+          const y=cy+offset*size,b=y-bh/2,v=b+bh;
+          if(cam.y+b<1||cam.y+v>h-1)continue;
+          const row=used.filter(t=>b<t.v+margin&&v+margin>t.b);
+          const candidates=[cx-bw/2,...row.flatMap(t=>[t.u+sideGap,t.a-bw-sideGap])];
+          candidates.sort((a,b)=>Math.abs(a+bw/2-cx)-Math.abs(b+bw/2-cx));
+          const a=candidates.find(a=>Math.abs(a+bw/2-cx)<=bw+2*size&&
+            a+cam.x>=2&&a+bw+cam.x<w-2&&(b+cam.y>nav.bottom||a+bw+cam.x<nav.left)&&
+            row.every(t=>a>=t.u+margin||a+bw+margin<=t.a));
+          if(a===undefined)continue;
+          rect={a,b,u:a+bw,v};cx=a+bw/2;cy=y;break
+        }
+      }
       if(!rect)continue;
+      rect.spine=p.x;
       used.push(rect);
       const btn=el('button','name'+(large?' major':p.t>0&&!scene?' tiny':'')+(p.go?' door':''));
       btn.textContent=p.n;btn.type='button';btn.dataset.kind=p.k;btn._point=p;
@@ -441,7 +472,9 @@
     e.preventDefault();atlas.setPointerCapture(e.pointerId);
     goal=null;clearTimeout(settle);vx=vy=0;
     pointers.set(e.pointerId,point(e));held=true;
-    hit=e.target.closest('.name')||landmarkHit(e);previous=gesture();
+    // 小注打开时，用手指实际落点判空，避免浏览器把邻近空地吸附到另一个题签。
+    const aim=e.pointerType==='touch'&&!note.hidden?document.elementFromPoint(e.clientX,e.clientY):e.target;
+    hit=aim?.closest('.name')||landmarkHit(e);previous=gesture();
     if(pointers.size>1){drag=true;closeNote();hit=null;atlas.dataset.phase='move';atlas.classList.add('panning')}
   });
   atlas.addEventListener('pointermove',e=>{
