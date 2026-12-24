@@ -10,7 +10,7 @@ button:focus-visible{filter:brightness(1.12);text-shadow:0 0 4px #fffde8,0 0 14p
 #atlas{cursor:grab;touch-action:none}
 #atlas.panning,#atlas.panning *{cursor:grabbing!important}
 #atlas.panning .name{pointer-events:none}
-#atlas[data-phase=still] .name.rim{visibility:hidden}
+#atlas .name.rim{pointer-events:none}
 #reading:not([hidden]) ~ #scene-name{opacity:0}
 .plane,.paper,.lettering,.paper img,.detail{position:absolute;left:0;top:0;display:block;transform-origin:0 0;pointer-events:none}
 .plane,.lettering{contain:layout style;will-change:transform}
@@ -52,13 +52,12 @@ button:focus-visible{filter:brightness(1.12);text-shadow:0 0 4px #fffde8,0 0 14p
 #wind button:is(:hover,:focus-visible),#leave:hover{color:white}
 #leave{left:max(21px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));padding:6px}
 #leave::before{inset:-24px -40px}
-#scene-name{text-align:right;right:max(22px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));font-size:clamp(21px,2.1vw,32px);pointer-events:none;letter-spacing:.08em}
+#scene-name{display:flex;flex-direction:column-reverse;align-items:flex-end;text-align:right;right:max(22px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));max-width:91vw;font-size:clamp(21px,2.1vw,32px);pointer-events:none;letter-spacing:.08em}
+#scene-name .heading{white-space:nowrap;position:relative;z-index:1}
 #scene-name small{font:15px var(--pen);color:#ffe1ae;letter-spacing:.08em;margin-left:.5em}
-#scene-name .gloss{position:absolute;bottom:0;right:0;display:block;width:max-content;max-width:min(76vw,46em);letter-spacing:0;text-wrap:balance;color:#fff8dc;font:clamp(15px,1.16vw,19px)/1.5 var(--pen);animation:intro 6.4s ease both}
-#scene-name:has(.gloss){animation:caption 6.4s ease both}
-#scene-name .gloss::before{content:'';position:absolute;inset:-66% -36px -125%;background:radial-gradient(ellipse closest-side,#051b24cf,transparent);z-index:-1}
-@keyframes intro{0%,6%{opacity:0;transform:translateY(120%)}14%,82%{opacity:1;transform:translateY(107%)}94%,100%{opacity:0;transform:translateY(107%)}}
-@keyframes caption{0%,88%{transform:translateY(calc(-1.75em + 4px))}100%{transform:translateY(0)}}
+#scene-name .gloss{position:relative;display:block;max-width:min(76vw,46em);letter-spacing:0;text-wrap:balance;color:#fff8dc;font:clamp(15px,1.16vw,19px)/1.45 var(--pen);animation:intro 6.4s ease both}
+#scene-name .gloss::before{content:'';position:absolute;inset:-65% -36px -100%;background:radial-gradient(ellipse closest-side,#051b24cf,transparent);z-index:-1}
+@keyframes intro{0%,5%{opacity:0}14%,89%{opacity:1}100%{opacity:0}}
 #reading{position:fixed;z-index:6;isolation:isolate;text-shadow:var(--shadow);font:19px/1.6 var(--pen);width:max-content;max-width:min(360px,86vw);color:#fff7df;overflow-wrap:anywhere;animation:unfold .24s ease-out}
 #reading b{font:normal 1.55em/1.35 var(--brush);color:#ffdc8d;display:block;margin-bottom:.12em}
 #reading::before{inset:-55% -25%;background:radial-gradient(ellipse closest-side,#051b22f2 20%,#061b22bf 54%,#041b2455 73%,transparent 99%)}
@@ -94,14 +93,15 @@ button:focus-visible{filter:brightness(1.12);text-shadow:0 0 4px #fffde8,0 0 14p
   #reading b{display:inline;margin-right:.6em;font-size:1.3em}
   #scene-name{bottom:max(12px,env(safe-area-inset-bottom));right:max(13px,env(safe-area-inset-right))}
   #scene-name .gloss{max-width:90vw;font-size:15px}
-  #scene-name:has(.gloss){animation-name:mobile-caption}
-  @keyframes mobile-caption{0%,88%{transform:translateY(-3.3em)}100%{transform:translateY(0)}}
   #leave{left:max(10px,env(safe-area-inset-left));top:max(9px,env(safe-area-inset-top))}
   #clouds i{width:205%;height:76%;background-size:cover}
   #clouds i:nth-child(2),#clouds i:nth-child(4){left:-20%}
 }
+@media(max-height:510px) and (min-width:480px){
+  #scene-name{flex-direction:row-reverse;gap:.75em;align-items:center}
+  #scene-name .gloss{font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){
   #clouds{--beat:0ms!important}#clouds i,#clouds::before,#other{transition:none!important}
   #reading,#scene-name,#scene-name .gloss{animation:none!important}
-  #scene-name .gloss{position:static;margin-left:auto}
 }

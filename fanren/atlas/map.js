@@ -168,10 +168,16 @@
     document.title='凡人修仙传 · '+(scene?scene.n:m.n+'山河图');
     wind.hidden=!!scene;leave.hidden=!scene;nameplate.hidden=!scene;
     if(scene){
-      nameplate.textContent=scene.n;
+      const head=el('span','heading');head.textContent=scene.n;
       const tag=el('small');tag.textContent=scene.mode==='口'?'入口示意':'示意';
       const gloss=el('span','gloss');gloss.textContent=scene.d;
-      nameplate.append(tag,gloss);
+      head.append(tag);nameplate.replaceChildren(head,gloss);
+      gloss.addEventListener('animationend',()=>{
+        gloss.hidden=true;
+        // 很矮的横屏上，小注退去后才有空间放下最后一两处题签。
+        if(cur?.scene===scene&&cur.deferred&&!busy&&!held&&!active&&
+          atlas.dataset.phase==='still'&&!atlas.contains(document.activeElement))placeNames()
+      },{once:true});
       leave.setAttribute('aria-label','返回上一幅地图')
     }else{
       const dest=r==='x'?(stack()?.returnTo==='l'?'l':'r'):'x';
@@ -267,6 +273,9 @@
     }
     // 按可视范围外多排半屏题签。拖动只平移整层，不去改每个字的位置。
     const nav=scene?null:wind.getBoundingClientRect();
+    // 用这段小注的实际换行高度避开题签。相机拖动时不查布局。
+    cur.deferred=false;
+    const corners=scene?[leave,nameplate].map(n=>n.getBoundingClientRect()):null;
     const used=[],bundle=document.createDocumentFragment();
     for(const p of selected){
       if(scene)p.button=null;
@@ -287,10 +296,13 @@
       const margin=scene?8:Math.max(coarse.matches?9:5,(large?12:7)/Math.sqrt(z));
       let rect;
       // 搜索很短的排字余量，不移山门，也不为同一签位另画一点。
-      for(const offset of (scene||z>=1.35?[0,1,-1,1.85,-1.85]:[0,.48,-.48])){
+      for(const offset of (scene?[0,1,-1,1.85,-1.85,2.7,-2.7,3.45,-3.45]:z>=1.35?[0,1,-1,1.85,-1.85]:[0,.48,-.48])){
         const x=cx,y=cy+offset*size;
         const a=x-bw/2,b=y-bh/2,u=a+bw,v=b+bh;
-        if(sy>0&&sy<h&&(cam.y+b<1||cam.y+v>h-1)&&Math.abs(offset)<1.7)continue;
+        if(sy>0&&sy<h&&(cam.y+b<1||cam.y+v>h-1)&&(scene||Math.abs(offset)<1.7))continue;
+        if(corners?.some(q=>a+cam.x<q.right+4&&u+cam.x>q.left-4&&b+cam.y<q.bottom+5&&v+cam.y>q.top-5)){
+          cur.deferred=true;continue
+        }
         if(!scene&&cam.y+b<nav.bottom+3&&cam.x+u>nav.left-3&&cam.y+v>0&&cam.x+a<w)continue;
         if(used.some(t=>a<t.u+margin&&u+margin>t.a&&b<t.v+margin&&v+margin>t.b))continue;
         rect={a,b,u,v};cy=y;break
@@ -315,6 +327,11 @@
       if(!rect)continue;
       rect.spine=p.x;
       used.push(rect);
+      // 停下时只裁掉贴着屏边的半字。视野以外的整签提前排好并留在合成层，
+      // 不在起拖那一帧同时把上百个带描边的字从 hidden 翻成 visible。
+      const l=rect.a+cam.x,t=rect.b+cam.y,rgt=rect.u+cam.x,bot=rect.v+cam.y;
+      const rim=l<0||t<0||rgt>w||bot>h;
+      if(rim&&rgt>-10&&l<w+10&&bot>-10&&t<h+10)continue;
       const btn=el('button','name'+(large?' major':p.t>0&&!scene?' tiny':'')+(p.go?' door':''));
       btn.textContent=p.n;btn.type='button';btn.dataset.kind=p.k;btn._point=p;
       if(p.go)btn.dataset.door=p.go;
@@ -324,8 +341,8 @@
         btn.prepend(glyph)
       }
       btn.style.cssText='left:'+cx+'px;top:'+cy+'px;--size:'+size+'px;--a:'+angle+'deg';
-      if(rect.a+cam.x<0||rect.u+cam.x>w||rect.b+cam.y<0||rect.v+cam.y>h){
-        btn.classList.add('rim');btn.tabIndex=-1
+      if(rim){
+        btn.classList.add('rim');btn.tabIndex=-1;btn.setAttribute('aria-hidden','true')
       }
       if(scene)p.button=btn;
       bundle.append(btn)
